@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>04 - Ireland Dublin Two-Column Executive Split CV</title>
+<title>04 - Ireland Dublin Two-Column Executive Split CV (Remastered)</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
 <style>
     :root {
-      --p: #0A2540; /* Dublin Corporate Navy */
-      --accent: #1E40AF; /* Irish Royal Blue */
-      --text-dark: #0A2540;
+      --p: #0B192C;          /* Deep Executive Midnight */
+      --p-mid: #1E293B;      /* Slate Charcoal */
+      --accent: #1D4ED8;     /* Royal Sapphire Blue */
+      --accent-soft: #EFF6FF;/* Soft Ice Blue Tint */
+      --accent-border: #BFDBFE;
+      --text-dark: #0F172A;
       --text-body: #334155;
       --text-muted: #64748B;
-      --border-dark: #0A2540;
+      --border-dark: #0F172A;
       --border-soft: #CBD5E1;
       --border-light: #E2E8F0;
       --bg-sidebar: #F8FAFC;
+      --bg-card: #FFFFFF;
       --white: #FFFFFF;
     }
 
@@ -26,7 +30,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #E2E8F0;
+      background: #CBD5E1;
       color: var(--text-body);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -41,36 +45,59 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
-    /* ── HEADER (CLEAN MODERN FULL-WIDTH) ── */
+    /* ── TOP ARCHITECTURAL ACCENT BAR & EXECUTIVE HEADER ── */
     .header {
-      padding: 34px 44px 20px;
-      border-bottom: 2px solid var(--border-dark);
-      background: var(--white);
+      position: relative;
+      padding: 32px 42px 24px;
+      background: linear-gradient(135deg, #0B192C 0%, #162B4D 100%);
+      color: var(--white);
+      border-bottom: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 220px;
+      height: 100%;
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.18), transparent 70%);
+      pointer-events: none;
     }
 
     .name {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 800;
-      color: var(--text-dark);
-      letter-spacing: -0.5px;
+      color: var(--white);
+      letter-spacing: -0.4px;
       text-transform: uppercase;
-      line-height: 1.1;
+      line-height: 1.12;
       overflow-wrap: anywhere;
     }
 
     .job-title {
-      font-size: 13px;
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 1px;
+      color: #93C5FD;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 4px;
+      padding: 4px 10px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      margin-top: 4px;
+      margin-top: 9px;
       overflow-wrap: anywhere;
     }
 
-    /* Hidden photo */
+    /* Hidden photo (strictly preserved) */
     .photo-hidden-box {
       display: none !important;
       visibility: hidden !important;
@@ -88,56 +115,64 @@
     }
 
     .left-col {
-      width: 270px;
+      width: 272px;
       flex-shrink: 0;
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border-light);
-      padding: 24px 22px 30px 44px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .right-col {
-      flex: 1;
-      min-width: 0;
-      padding: 24px 44px 30px 28px;
+      padding: 24px 22px 30px 36px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    /* Section Headings */
+    .right-col {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 38px 30px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: var(--white);
+    }
+
+    /* ── SECTION HEADINGS ── */
     .section-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
       color: var(--text-dark);
-      margin-bottom: 8px;
-      padding-bottom: 4px;
-      border-bottom: 2px solid var(--accent);
+      margin-bottom: 10px;
+      padding: 2px 0 5px 9px;
+      border-left: 3px solid var(--accent);
+      border-bottom: 1px solid var(--border-light);
+      line-height: 1.2;
     }
 
     .left-col .section-title {
+      color: var(--p);
+      border-left-color: var(--accent);
       border-bottom-color: var(--border-soft);
-      color: var(--accent);
     }
 
-    /* Contact vertical list in left column */
+    /* ── CONTACT LIST IN LEFT SIDEBAR ── */
     .contact-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .contact-item {
       font-size: 10px;
       line-height: 1.4;
       color: var(--text-body);
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 4.5px 8px;
       display: flex;
-      align-items: baseline;
-      gap: 5px;
+      align-items: center;
+      gap: 6px;
       overflow-wrap: anywhere;
     }
 
@@ -145,13 +180,15 @@
       font-size: 9.5px;
       color: var(--accent);
       flex-shrink: 0;
+      width: 14px;
+      text-align: center;
     }
 
-    /* Skills Chips */
+    /* ── SKILLS & INTEREST CHIPS ── */
     .skills-container {
       display: flex;
       flex-wrap: wrap;
-      gap: 5.5px;
+      gap: 5px;
     }
 
     .skills-container .skill-item {
@@ -160,17 +197,32 @@
 
     .chip {
       display: inline-block;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 600;
       color: var(--text-dark);
       background: var(--white);
       border: 1px solid var(--border-soft);
+      border-left: 2.5px solid var(--accent);
       border-radius: 4px;
-      padding: 3.5px 8.5px;
+      padding: 3.5px 8px;
       overflow-wrap: anywhere;
     }
 
-    /* Experience & Education entries */
+    /* ── SUMMARY BLOCK ── */
+    .summary-text {
+      font-size: 10.8px;
+      line-height: 1.62;
+      color: var(--text-body);
+      background: var(--bg-sidebar);
+      border-left: 3px solid var(--border-soft);
+      border-radius: 0 6px 6px 0;
+      padding: 10px 13px;
+      text-align: justify;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+    /* ── EXPERIENCE, EDUCATION & PROJECT ENTRIES ── */
     .entry {
       margin-bottom: 12px;
       padding-bottom: 11px;
@@ -183,76 +235,132 @@
       border-bottom: none;
     }
 
+    /* Timeline accent for main column entries */
+    .right-col .entry {
+      position: relative;
+      padding-left: 13px;
+      border-left: 1.5px solid var(--border-soft);
+      border-bottom: none;
+      margin-bottom: 13px;
+      padding-bottom: 2px;
+    }
+
+    .right-col .entry::before {
+      content: "";
+      position: absolute;
+      left: -4.5px;
+      top: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 1.5px solid var(--white);
+    }
+
+    .right-col .entry:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Left column compact cards for Education/Certs */
+    .left-col .entry {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+    }
+
+    .left-col .entry:last-child {
+      margin-bottom: 0;
+    }
+
     .entry-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--text-dark);
-      line-height: 1.35;
+      line-height: 1.32;
       overflow-wrap: anywhere;
+    }
+
+    .left-col .entry-title {
+      font-size: 11px;
     }
 
     .entry-sub-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 3px;
     }
 
     .entry-badge {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--accent);
       overflow-wrap: anywhere;
     }
 
-    .entry-date {
+    .left-col .entry-badge {
       font-size: 10px;
+    }
+
+    .entry-date {
+      font-size: 9.5px;
       font-weight: 600;
-      color: var(--text-muted);
-      font-style: italic;
+      color: var(--p-mid);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 3px;
+      padding: 1px 6px;
       white-space: nowrap;
       overflow-wrap: anywhere;
     }
 
     .entry-desc {
-      font-size: 10.5px;
-      line-height: 1.58;
+      font-size: 10.4px;
+      line-height: 1.56;
       color: var(--text-body);
       margin-top: 5px;
       overflow-wrap: anywhere;
     }
 
-    .summary-text {
-      font-size: 11px;
-      line-height: 1.65;
-      color: var(--text-body);
-      text-align: justify;
-      overflow-wrap: anywhere;
-      white-space: pre-line;
-    }
-
+    /* ── LANGUAGES ── */
     .languages-container .entry {
       background: var(--white);
       border: 1px solid var(--border-light);
-      border-radius: 4px;
-      padding: 4px 8px;
+      border-radius: 5px;
+      padding: 5px 9px;
       margin-bottom: 5px;
       font-size: 10px;
     }
 
+    /* ── OPTIONAL ZONES ── */
     .optional-zone {
-      margin-top: 6px;
-      padding-top: 8px;
+      margin-top: 4px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border-soft);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    /* Auto-hide rules */
-    .name:empty, .job-title:empty, .summary-text:empty, .contact-list:empty, .skills-container:empty, .languages-container:empty {
+    .optional-zone:not(:has(.side-section:not([style*="display: none"]))),
+    .optional-zone:not(:has(.entry)):not(:has(.chip)):not(:has(.summary-text:not(:empty))):not(:has(.ref-entry)) {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    /* ── AUTO-HIDE RULES (STRICTLY PRESERVED) ── */
+    .name:empty,
+    .job-title:empty,
+    .summary-text:empty,
+    .contact-list:empty,
+    .skills-container:empty,
+    .languages-container:empty {
       display: none !important;
     }
 
